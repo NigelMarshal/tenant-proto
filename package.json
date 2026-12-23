@@ -8,8 +8,8 @@
     "@auth0/auth0-react": "^1.12.1",
     "antd": "^4.24.16",
     "moment": "^2.31.0",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "react-router-dom": "^5.3.4",
     "react-tsparticles": "^1.43.1"
   },
