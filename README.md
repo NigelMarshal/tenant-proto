@@ -6,13 +6,14 @@ This is my envisioning/POC of what I imagine would help fresh tenants in the big
 
 ## Technologies used:
 
-- ReactJS bootstrapped with CRA
-- Ant Design (Makes it easier to scale enterprise level apps)
-- React Router
-- Auth0 for Login authentication
-- Moment for currency and date calculations
-- Ant Design Icons
-- Particle JS...for some fancy animations on the splash screen
+- ReactJS 18, built with Vite 8
+- Ant Design 4 (Makes it easier to scale enterprise level apps)
+- React Router 7
+- Auth0 for Login authentication (auth0-react 2)
+- Moment 2 for date calculations
+- Ant Design Icons 4
+- Less 4 for the Ant Design theme
+- tsParticles 4...for some fancy animations on the splash screen
 
 
 ## Give me more details!
@@ -29,12 +30,18 @@ Built with React and Ant Design, tenants can navigate through the UI to see info
 
 ## How to get this up and running on my machine?
 
-Just clone this repo
+You need Node 20.19+, 22.13+ or 24+.
 
-`cd` into the cloned folder
+Just clone this repo: `git clone https://github.com/NigelMarshal/tenant-proto.git`
+
+`cd` into the cloned folder: `cd tenant-proto`
 
 run `npm install` to install the necessary packages
 
-and then run `npm start` to boot up local server which will load the splash screen
+and then run `npm start` to boot up local server. Open http://localhost:3000, which will load the splash screen
+
+`npm run build` puts the finished site in the `build` folder, `npm run preview` serves that folder on http://localhost:4173, and `npm run lint` checks the code. There are no tests.
+
+The app reads three names from `.env`: `REACT_APP_AUTH0_DOMAIN` and `REACT_APP_AUTH0_CLIENT_ID` for the login, and `REACT_APP_RAPIDAPI_NEWS` for the news on the dashboard. The Auth0 application must allow http://localhost:3000 as callback, logout and web origin address.
 
 And you're all ready to go!
