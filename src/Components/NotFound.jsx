@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Layout, Typography } from "antd";
 const NotFound = () => (
   <Layout className="notfound-container">

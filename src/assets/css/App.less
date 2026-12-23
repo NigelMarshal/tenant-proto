@@ -1,9 +1,14 @@
-@import "~antd/dist/antd.less";
+@import "antd/dist/antd.less";
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+// antd 4.24 breaks words in narrow titles ("AT-P"); keep them whole
+.ant-typography {
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 .header {
   display: flex;
