@@ -10,7 +10,7 @@
     "moment": "^2.31.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^5.3.4",
+    "react-router": "^7.18.8",
     "react-tsparticles": "^1.43.1"
   },
   "scripts": {

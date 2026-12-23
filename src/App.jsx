@@ -1,5 +1,5 @@
 import "./assets/css/App.less";
-import { Switch, Route } from "react-router-dom";
+import { Routes, Route } from "react-router";
 import { Layout, Spin } from "antd";
 import { useAuth0 } from "@auth0/auth0-react";
 import { Navbar, Receipts, Homepage, AtpHeader } from "./Components";
@@ -25,34 +25,49 @@ function App() {
           <Navbar />
           <Layout>
             <AtpHeader />
-            <Switch>
-              <Route exact path="/">
-                <Layout>
-                  <Homepage />
-                </Layout>
-              </Route>
-              <Route exact path="/receipts">
-                <Layout>
-                  <Receipts />
-                </Layout>
-              </Route>
-              <Route exact path="/maintenance-request">
-                <Layout>
-                  <MaintenanceRequest />
-                </Layout>
-              </Route>
-              <Route exact path="/moving-out-request">
-                <Layout>
-                  <MovingOutRequest />
-                </Layout>
-              </Route>
-              <Route exact path="/documents">
-                <Layout>
-                  <Documents />
-                </Layout>
-              </Route>
-              <Route component={NotFound} />
-            </Switch>
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <Layout>
+                    <Homepage />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/receipts"
+                element={
+                  <Layout>
+                    <Receipts />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/maintenance-request"
+                element={
+                  <Layout>
+                    <MaintenanceRequest />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/moving-out-request"
+                element={
+                  <Layout>
+                    <MovingOutRequest />
+                  </Layout>
+                }
+              />
+              <Route
+                path="/documents"
+                element={
+                  <Layout>
+                    <Documents />
+                  </Layout>
+                }
+              />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
             <Layout.Footer style={{ textAlign: "center" }}>
               [A]TP ©2022 Created by Nigel Marshal
             </Layout.Footer>
