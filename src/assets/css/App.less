@@ -5,6 +5,11 @@
   padding: 0;
   box-sizing: border-box;
 }
+// antd 4.24 breaks words in narrow titles ("AT-P"); keep them whole
+.ant-typography {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
 .header {
   display: flex;
   justify-content: flex-end;
