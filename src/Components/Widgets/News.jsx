@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { List, Typography } from "antd";
 const News = () => {
   const [newsFeed, setNewsFeed] = useState([]);
-  const newsKey = process.env.REACT_APP_RAPIDAPI_NEWS;
+  const newsKey = import.meta.env.REACT_APP_RAPIDAPI_NEWS;
   const options = {
     method: "GET",
     headers: {
