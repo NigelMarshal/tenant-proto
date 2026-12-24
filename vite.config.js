@@ -40,6 +40,8 @@ export default defineConfig(({ command, mode }) => {
           modifyVars: {
             // Dark enough to read: at least 4.5:1 on the grey page
             "@primary-color": "#157C5C",
+            "@primary-1": "#E8F7F1",
+            "@info-color": "#1890FF",
             "@heading-color": "#6B6B6B",
             "@table-header-color": "#157C5C",
             "@text-color-secondary": "fade(#000, 58%)",

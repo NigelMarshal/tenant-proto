@@ -103,8 +103,8 @@ const MovingOutRequest = () => {
 
       <Form.Item
         wrapperCol={{
-          span: 12,
-          offset: 6,
+          xs: { span: 24, offset: 0 },
+          sm: { span: 12, offset: 6 },
         }}
       >
         <Button type="primary" htmlType="submit">

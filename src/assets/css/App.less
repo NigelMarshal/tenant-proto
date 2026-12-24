@@ -25,6 +25,24 @@
 .log-action-container {
   padding: 0 1rem;
 }
+.header .ant-avatar {
+  flex-shrink: 0;
+}
+.header .ant-avatar:not(.ant-avatar-image) {
+  background: @primary-color;
+}
+.ant-card-meta-title {
+  white-space: normal;
+}
+
+@media (max-width: 767px) {
+  .header {
+    padding: 0;
+  }
+  .ant-form {
+    padding: 0 1rem;
+  }
+}
 
 .property-stats {
   padding-top: 1rem;

@@ -45,7 +45,7 @@ const UpcomingPayments = () => {
           {dueDate.format("MMMM Do YYYY")} (
           {daysAway(dueDate.diff(today, "days"))})
         </Typography.Paragraph>
-        <div style={{ width: 200 }}>
+        <div style={{ maxWidth: 200 }}>
           <Progress percent={85} size="small" aria-label="Rent paid" />
           <p>1 rent payment installment left</p>
         </div>

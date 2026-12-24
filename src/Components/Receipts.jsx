@@ -63,6 +63,7 @@ const Receipts = () => {
     {
       title: "Cost",
       dataIndex: "cost",
+      fixed: "right",
       sorter: (a, b) => {
         return currencyToNumber(a.cost) - currencyToNumber(b.cost);
       },
@@ -101,8 +102,9 @@ const Receipts = () => {
       <Table
         columns={columns}
         dataSource={data}
-        //On a phone the table scrolls sideways
+        //On a phone the table scrolls sideways and the cost stays in view
         scroll={{ x: 560 }}
+        tableLayout="auto"
         style={{ padding: "1rem" }}
       />
     </>

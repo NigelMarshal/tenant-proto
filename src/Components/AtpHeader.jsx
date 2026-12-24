@@ -7,7 +7,11 @@ const AtpHeader = () => {
   const { user, logout } = useSession();
   return (
     <Header className="header">
-      <Typography.Title style={{ color: "white", padding: "0 1rem" }} level={3}>
+      <Typography.Title
+        ellipsis
+        style={{ color: "white", padding: "0 1rem" }}
+        level={3}
+      >
         Hello, {user.name}!
       </Typography.Title>
       <Avatar style={{ float: "right" }} src={user.picture} alt="" size="large">
