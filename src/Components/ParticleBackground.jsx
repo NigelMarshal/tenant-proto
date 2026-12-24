@@ -1,6 +1,5 @@
 import React from "react";
-import Particles, { ParticlesProvider } from "@tsparticles/react";
-import { loadSlim } from "@tsparticles/slim";
+import Particles from "@tsparticles/react";
 
 //Customizable options for particles background
 const particleOptions = {
@@ -80,12 +79,8 @@ const particleOptions = {
   detectRetina: true,
 };
 
-const ParticleBackground = () => {
-  return (
-    <ParticlesProvider init={loadSlim}>
-      <Particles id="tsparticles" options={particleOptions} />
-    </ParticlesProvider>
-  );
-};
+const ParticleBackground = () => (
+  <Particles id="tsparticles" options={particleOptions} />
+);
 
 export default ParticleBackground;
