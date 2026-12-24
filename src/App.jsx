@@ -1,7 +1,7 @@
 import "./assets/css/App.less";
 import { Routes, Route } from "react-router";
-import { Layout, Spin } from "antd";
-import { useAuth0 } from "@auth0/auth0-react";
+import { Alert, Layout, Spin } from "antd";
+import { useSession } from "./SessionContext";
 import { Navbar, Receipts, Homepage, AtpHeader } from "./Components";
 import { MaintenanceRequest, MovingOutRequest } from "./Components/Forms";
 import Documents from "./Components/Documents";
@@ -9,8 +9,7 @@ import SplashPage from "./Components/SplashPage";
 import NotFound from "./Components/NotFound";
 
 function App() {
-  const { isLoading } = useAuth0();
-  const { isAuthenticated } = useAuth0();
+  const { isDemo, isLoading, isAuthenticated } = useSession();
 
   if (isLoading)
     return (
@@ -25,6 +24,13 @@ function App() {
           <Navbar />
           <Layout>
             <AtpHeader />
+            {isDemo && (
+              <Alert
+                banner
+                type="info"
+                message="Demo, sample data. Nothing you fill in is kept or sent."
+              />
+            )}
             <Routes>
               <Route
                 path="/"

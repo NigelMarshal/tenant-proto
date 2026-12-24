@@ -1,14 +1,10 @@
 import React from "react";
-import { useAuth0 } from "@auth0/auth0-react";
-import { Card, Layout, Button } from "antd";
+import { Card, Layout, Button, Typography } from "antd";
+import { useSession } from "../SessionContext";
 import splashAvatar from "../assets/images/splash-avatar.jpg";
 import ParticleBackground from "./ParticleBackground";
 const SplashPage = () => {
-  //Auth0 login redirection handling
-  const { isAuthenticated, loginWithRedirect } = useAuth0();
-  const loginHandler = () => {
-    loginWithRedirect();
-  };
+  const { isDemo, isAuthenticated, login } = useSession();
   return (
     <Layout className="splash-container">
       <ParticleBackground />
@@ -19,9 +15,14 @@ const SplashPage = () => {
           style={{ borderRadius: "10px" }}
           cover={<img alt="example" src={splashAvatar} />}
         >
-          <Button type="primary" shape="round" onClick={loginHandler}>
+          <Button type="primary" shape="round" onClick={login}>
             View your Tenant Dashboard
           </Button>
+          {isDemo && (
+            <Typography.Paragraph className="splash-demo">
+              Demo, sample data
+            </Typography.Paragraph>
+          )}
         </Card>
       )}
     </Layout>
