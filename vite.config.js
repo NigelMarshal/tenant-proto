@@ -16,6 +16,7 @@ export default defineConfig(({ command, mode }) => {
     server: {
       // Auth0 sends the login back to this address, so the port stays 3000
       port: 3000,
+      strictPort: true,
       // The local server adds the key and asks for the news, not the browser
       proxy: hasLiveNews
         ? {
