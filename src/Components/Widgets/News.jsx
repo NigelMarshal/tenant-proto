@@ -1,60 +1,82 @@
 import React, { useEffect, useState } from "react";
-import { List, Typography } from "antd";
-const News = () => {
-  const [newsFeed, setNewsFeed] = useState([]);
-  const newsKey = import.meta.env.REACT_APP_RAPIDAPI_NEWS;
-  const options = {
-    method: "GET",
-    headers: {
-      "X-RapidAPI-Host": "free-news.p.rapidapi.com",
-      "X-RapidAPI-Key": newsKey,
-    },
-  };
+import { Alert, List, Typography } from "antd";
+import { sampleNews } from "./sampleNews";
 
-  //Fetch news from RapidAPI to store in state and map to list items
+const News = () => {
+  //Live news only with "npm start" and a key in .env, see vite.config.js
+  const isLive = import.meta.env.LIVE_NEWS;
+  const [newsFeed, setNewsFeed] = useState(isLive ? [] : sampleNews);
+  const [isLoading, setIsLoading] = useState(isLive);
+  const [hasFailed, setHasFailed] = useState(false);
+
   useEffect(() => {
-    fetch(
-      "https://free-news.p.rapidapi.com/v1/search?q=Dubai&lang=en&page=1&page_size=9",
-      options
-    )
-      .then((response) => response.json())
+    if (!isLive) return;
+    fetch("/api/news?q=Dubai&lang=en&page=1&page_size=9")
       .then((response) => {
-        return setNewsFeed(response.articles);
+        if (!response.ok) throw new Error(`News answered ${response.status}`);
+        return response.json();
       })
-      .catch((err) => console.error(err));
-  }, []);
+      .then((response) => setNewsFeed(response.articles ?? []))
+      .catch((err) => {
+        console.error(err);
+        setHasFailed(true);
+      })
+      .finally(() => setIsLoading(false));
+  }, [isLive]);
+
   return (
     <>
       <Typography.Title
         level={1}
-        style={{ padding: "1rem", color: "#A9A9A9", fontWeight: "700" }}
+        style={{ padding: "1rem", fontWeight: "700" }}
       >
         Top News in Dubai
       </Typography.Title>
-      <List
-        itemLayout="vertical"
-        size="large"
-        pagination={{
-          pageSize: 3,
-        }}
-        dataSource={newsFeed}
-        renderItem={(item) => (
-          <List.Item
-            key={item._id}
-            extra={<img width={150} height={100} alt="logo" src={item.media} />}
-          >
-            <List.Item.Meta
-              title={
-                <a href={item.link} rel="noopener noreferrer" target="_blank">
-                  {item.title}
-                </a>
+      {hasFailed ? (
+        <Alert
+          type="error"
+          showIcon
+          message="The news could not be loaded. Please try again later."
+        />
+      ) : (
+        <List
+          itemLayout="vertical"
+          size="large"
+          loading={isLoading}
+          pagination={{
+            pageSize: 3,
+          }}
+          dataSource={newsFeed}
+          renderItem={(item) => (
+            <List.Item
+              key={item._id}
+              extra={
+                item.media && (
+                  <img width={150} height={100} alt="" src={item.media} />
+                )
               }
-              description={item.published_date}
-            />
-            {item.summary}
-          </List.Item>
-        )}
-      />
+            >
+              <List.Item.Meta
+                title={
+                  item.link ? (
+                    <a
+                      href={item.link}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {item.title}
+                    </a>
+                  ) : (
+                    item.title
+                  )
+                }
+                description={item.published_date}
+              />
+              {item.summary}
+            </List.Item>
+          )}
+        />
+      )}
     </>
   );
 };

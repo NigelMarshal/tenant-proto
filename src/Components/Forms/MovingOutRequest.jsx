@@ -1,5 +1,13 @@
 import React from "react";
-import { Form, Radio, Button, Checkbox, Typography, DatePicker } from "antd";
+import {
+  Form,
+  Radio,
+  Button,
+  Checkbox,
+  Typography,
+  DatePicker,
+  message,
+} from "antd";
 import moment from "moment";
 const formItemLayout = {
   labelCol: {
@@ -11,8 +19,18 @@ const formItemLayout = {
 };
 
 const MovingOutRequest = () => {
+  const [form] = Form.useForm();
+  const showSent = () => {
+    message.success("Request sent (demo): nothing left this page.", 5);
+    form.resetFields();
+  };
   return (
-    <Form name="validate_other" {...formItemLayout}>
+    <Form
+      form={form}
+      name="validate_other"
+      onFinish={showSent}
+      {...formItemLayout}
+    >
       <Typography.Title level={1} style={{ padding: "1rem" }}>
         Submit a move out request
       </Typography.Title>
@@ -45,6 +63,7 @@ const MovingOutRequest = () => {
       </Form.Item>
 
       <Form.Item
+        name="move-out-date"
         label="Move out date"
         rules={[
           {
@@ -84,8 +103,8 @@ const MovingOutRequest = () => {
 
       <Form.Item
         wrapperCol={{
-          span: 12,
-          offset: 6,
+          xs: { span: 24, offset: 0 },
+          sm: { span: 12, offset: 6 },
         }}
       >
         <Button type="primary" htmlType="submit">

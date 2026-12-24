@@ -11,14 +11,14 @@ const Homepage = () => {
         minHeight: 280,
       }}
     >
-      <Row gutter={16} style={{ padding: "20px" }}>
-        <Col className="gutter-row" span={8}>
+      <Row gutter={[16, 16]} style={{ padding: "20px" }}>
+        <Col className="gutter-row" xs={24} lg={8}>
           <MaintenanceStatus />
         </Col>
-        <Col className="gutter-row" span={8}>
+        <Col className="gutter-row" xs={24} lg={8}>
           <UpcomingPayments />
         </Col>
-        <Col className="gutter-row" span={8}>
+        <Col className="gutter-row" xs={24} lg={8}>
           <PropertyStats />
         </Col>
       </Row>

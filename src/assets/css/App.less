@@ -25,6 +25,24 @@
 .log-action-container {
   padding: 0 1rem;
 }
+.header .ant-avatar {
+  flex-shrink: 0;
+}
+.header .ant-avatar:not(.ant-avatar-image) {
+  background: @primary-color;
+}
+.ant-card-meta-title {
+  white-space: normal;
+}
+
+@media (max-width: 767px) {
+  .header {
+    padding: 0;
+  }
+  .ant-form {
+    padding: 0 1rem;
+  }
+}
 
 .property-stats {
   padding-top: 1rem;
@@ -36,8 +54,13 @@
 .dashboard-loader {
   height: 100vh;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+.dashboard-loader-text {
+  margin-top: 1rem;
 }
 
 .splash-container {
@@ -52,4 +75,13 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+.splash-demo.ant-typography {
+  margin: 0.75rem 0 0;
+  text-align: center;
+}
+.splash-card h1 {
+  margin: 0;
+  color: inherit;
+  font: inherit;
 }

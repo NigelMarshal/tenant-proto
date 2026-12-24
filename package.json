@@ -19,16 +19,21 @@
     "start": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^6.4.0",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.0.0",
     "globals": "^17.0.0",
+    "jsdom": "^28.1.0",
     "less": "^4.9.1",
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"

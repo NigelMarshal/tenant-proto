@@ -1,5 +1,5 @@
 import React from "react";
-import { Table, Tag } from "antd";
+import { Table, Tag, Typography } from "antd";
 import moment from "moment";
 
 const Receipts = () => {
@@ -13,26 +13,23 @@ const Receipts = () => {
 
   //Convert to numeric to prevent false positives when sorting by order
   const currencyToNumber = (currencyValue) => {
-    return Number(currencyValue.replace(/(^\AED|,)/g, ""));
+    return Number(currencyValue.replace(/(^AED|,)/g, ""));
   };
   const columns = [
     {
       title: "Date",
       dataIndex: "date",
       key: "date",
-      responsive: ["sm", "md"],
     },
     {
       title: "Notes",
       dataIndex: "notes",
       key: "notes",
-      responsive: ["sm", "md"],
     },
     {
       title: "Type",
       key: "tags",
       dataIndex: "tags",
-      responsive: ["sm", "md"],
       filters: [
         {
           text: "Rent",
@@ -66,8 +63,9 @@ const Receipts = () => {
     {
       title: "Cost",
       dataIndex: "cost",
+      fixed: "right",
       sorter: (a, b) => {
-        return currencyToNumber(b.cost) - currencyToNumber(a.cost);
+        return currencyToNumber(a.cost) - currencyToNumber(b.cost);
       },
     },
   ];
@@ -97,7 +95,19 @@ const Receipts = () => {
   ];
 
   return (
-    <Table columns={columns} dataSource={data} style={{ padding: "1rem" }} />
+    <>
+      <Typography.Title level={1} style={{ padding: "1rem" }}>
+        Receipts
+      </Typography.Title>
+      <Table
+        columns={columns}
+        dataSource={data}
+        //On a phone the table scrolls sideways and the cost stays in view
+        scroll={{ x: 560 }}
+        tableLayout="auto"
+        style={{ padding: "1rem" }}
+      />
+    </>
   );
 };
 
