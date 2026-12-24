@@ -2,7 +2,7 @@
 
 # Tenant Dashboard Prototype
 
-This is my envisioning/POC of what I imagine would help fresh tenants in the big brave MENA property world. I created a dashboard that is accessible by tenants, which shows important information pertaining to the property and related requests. The dashboard gives an overview of what rent payments are due, the status of any maintenance requests and information about the property itself which one can use to refer to for any documentation easily. The dashboard also displays the latest news in the region with pagination implemented. Other pages includes request forms for work orders and moving out, filterable/sortable Receipt history and a Document page that shows how an online storage for important documents could look.
+This is my envisioning/POC of what I imagine would help fresh tenants in the big brave MENA property world. I created a dashboard that is accessible by tenants, which shows important information pertaining to the property and related requests. The dashboard gives an overview of what rent payments are due, the status of any maintenance requests and information about the property itself which one can use to refer to for any documentation easily. The dashboard also displays news from the region with pagination implemented (sample stories, unless you set a key, see below). Other pages includes request forms for work orders and moving out, filterable/sortable Receipt history and a Document page that shows how an online storage for important documents could look.
 
 All data is sample data: the receipts, documents, property details and payment dates are fixed or calculated in the code, and the forms send nothing.
 

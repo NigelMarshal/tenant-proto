@@ -4,8 +4,11 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig(({ command, mode }) => {
   // The news key has no REACT_APP_ in its name, so it never lands in the built site
-  const newsKey = loadEnv(mode, import.meta.dirname, "RAPIDAPI_")
-    .RAPIDAPI_NEWS_KEY;
+  const newsKey = loadEnv(
+    mode,
+    import.meta.dirname,
+    "RAPIDAPI_"
+  ).RAPIDAPI_NEWS_KEY;
   const hasLiveNews = command === "serve" && Boolean(newsKey);
 
   return {

@@ -26,7 +26,10 @@ test("it shows a loading sign, then the live news", async () => {
 });
 
 test.each([
-  ["an error status", () => Promise.resolve(Response.json({}, { status: 500 }))],
+  [
+    "an error status",
+    () => Promise.resolve(Response.json({}, { status: 500 })),
+  ],
   ["no connection", () => Promise.reject(new TypeError("Failed to fetch"))],
 ])("it says so when the news fails with %s", async (_, answer) => {
   vi.spyOn(console, "error").mockImplementation(() => {});

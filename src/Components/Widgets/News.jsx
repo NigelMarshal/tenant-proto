@@ -26,7 +26,10 @@ const News = () => {
 
   return (
     <>
-      <Typography.Title level={1} style={{ padding: "1rem", fontWeight: "700" }}>
+      <Typography.Title
+        level={1}
+        style={{ padding: "1rem", fontWeight: "700" }}
+      >
         Top News in Dubai
       </Typography.Title>
       {hasFailed ? (
@@ -56,7 +59,11 @@ const News = () => {
               <List.Item.Meta
                 title={
                   item.link ? (
-                    <a href={item.link} rel="noopener noreferrer" target="_blank">
+                    <a
+                      href={item.link}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
                       {item.title}
                     </a>
                   ) : (
