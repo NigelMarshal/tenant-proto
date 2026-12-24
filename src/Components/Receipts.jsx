@@ -13,7 +13,7 @@ const Receipts = () => {
 
   //Convert to numeric to prevent false positives when sorting by order
   const currencyToNumber = (currencyValue) => {
-    return Number(currencyValue.replace(/(^\AED|,)/g, ""));
+    return Number(currencyValue.replace(/(^AED|,)/g, ""));
   };
   const columns = [
     {
@@ -67,7 +67,7 @@ const Receipts = () => {
       title: "Cost",
       dataIndex: "cost",
       sorter: (a, b) => {
-        return currencyToNumber(b.cost) - currencyToNumber(a.cost);
+        return currencyToNumber(a.cost) - currencyToNumber(b.cost);
       },
     },
   ];
