@@ -63,6 +63,7 @@ const MovingOutRequest = () => {
       </Form.Item>
 
       <Form.Item
+        name="move-out-date"
         label="Move out date"
         rules={[
           {
