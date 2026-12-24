@@ -30,7 +30,8 @@ test("the move-out form says that a complete request is sent, then empties", asy
   fireEvent.click(document.querySelector('td[title="2099-01-15"]'));
   submit();
   expect(await screen.findByText(/Request sent \(demo\)/)).toBeTruthy();
-  expect(date.value).toBe("");
+  //The form makes a new field when it empties, so look it up again
+  expect(screen.getByLabelText("Move out date").value).toBe("");
 });
 
 test("the maintenance form keeps a picked picture in the browser and says that the request is sent", async () => {
