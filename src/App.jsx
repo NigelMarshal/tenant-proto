@@ -14,7 +14,8 @@ function App() {
   if (isLoading)
     return (
       <Layout className="dashboard-loader">
-        <Spin size="large" tip="Loading your dashboard..."></Spin>,
+        <Spin size="large" />
+        <p className="dashboard-loader-text">Loading your dashboard...</p>
       </Layout>
     );
   return (
