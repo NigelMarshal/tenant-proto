@@ -1,6 +1,6 @@
 import React from "react";
 import { ScheduleOutlined, CalendarTwoTone } from "@ant-design/icons";
-import { Card, Typography, Progress } from "antd";
+import { Button, Card, Typography, Progress } from "antd";
 import moment from "moment";
 
 //Sample data: the rent is due on the 20th of each month
@@ -23,12 +23,14 @@ const UpcomingPayments = () => {
         title="Upcoming Payments"
         bordered={true}
         actions={[
-          <CalendarTwoTone
-            style={{ fontSize: "23px" }}
+          <Button
             key="AddToCalendar"
-            onClick={() => {
-              window.open("https://www.google.com/calendar/");
-            }}
+            type="text"
+            href="https://www.google.com/calendar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Google Calendar"
+            icon={<CalendarTwoTone style={{ fontSize: "23px" }} />}
           />,
         ]}
       >
@@ -44,7 +46,7 @@ const UpcomingPayments = () => {
           {daysAway(dueDate.diff(today, "days"))})
         </Typography.Paragraph>
         <div style={{ width: 200 }}>
-          <Progress percent={85} size="small" />
+          <Progress percent={85} size="small" aria-label="Rent paid" />
           <p>1 rent payment installment left</p>
         </div>
       </Card>

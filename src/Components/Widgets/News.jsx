@@ -26,10 +26,7 @@ const News = () => {
 
   return (
     <>
-      <Typography.Title
-        level={1}
-        style={{ padding: "1rem", color: "#A9A9A9", fontWeight: "700" }}
-      >
+      <Typography.Title level={1} style={{ padding: "1rem", fontWeight: "700" }}>
         Top News in Dubai
       </Typography.Title>
       {hasFailed ? (
@@ -52,7 +49,7 @@ const News = () => {
               key={item._id}
               extra={
                 item.media && (
-                  <img width={150} height={100} alt="logo" src={item.media} />
+                  <img width={150} height={100} alt="" src={item.media} />
                 )
               }
             >

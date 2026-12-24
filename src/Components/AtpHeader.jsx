@@ -10,7 +10,7 @@ const AtpHeader = () => {
       <Typography.Title style={{ color: "white", padding: "0 1rem" }} level={3}>
         Hello, {user.name}!
       </Typography.Title>
-      <Avatar style={{ float: "right" }} src={user.picture} size="large">
+      <Avatar style={{ float: "right" }} src={user.picture} alt="" size="large">
         {user.name?.[0]}
       </Avatar>
       <div className="log-action-container">

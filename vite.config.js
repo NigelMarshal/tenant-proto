@@ -38,9 +38,13 @@ export default defineConfig(({ command, mode }) => {
       preprocessorOptions: {
         less: {
           modifyVars: {
-            "@primary-color": "#1DA57A",
-            "@heading-color": "#808080",
-            "@table-header-color": "#1DA57A",
+            // Dark enough to read: at least 4.5:1 on the grey page
+            "@primary-color": "#157C5C",
+            "@heading-color": "#6B6B6B",
+            "@table-header-color": "#157C5C",
+            "@text-color-secondary": "fade(#000, 58%)",
+            "@success-color": "#2F7D11",
+            "@warning-color": "#A35F00",
           },
           javascriptEnabled: true,
         },

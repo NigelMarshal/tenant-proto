@@ -1,5 +1,5 @@
 import React from "react";
-import { Table, Tag } from "antd";
+import { Table, Tag, Typography } from "antd";
 import moment from "moment";
 
 const Receipts = () => {
@@ -94,13 +94,18 @@ const Receipts = () => {
   ];
 
   return (
-    <Table
-      columns={columns}
-      dataSource={data}
-      //On a phone the table scrolls sideways
-      scroll={{ x: 560 }}
-      style={{ padding: "1rem" }}
-    />
+    <>
+      <Typography.Title level={1} style={{ padding: "1rem" }}>
+        Receipts
+      </Typography.Title>
+      <Table
+        columns={columns}
+        dataSource={data}
+        //On a phone the table scrolls sideways
+        scroll={{ x: 560 }}
+        style={{ padding: "1rem" }}
+      />
+    </>
   );
 };
 

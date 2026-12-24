@@ -10,10 +10,10 @@ const SplashPage = () => {
       <ParticleBackground />
       {!isAuthenticated && (
         <Card
-          title="Tenant Portal"
+          title={<h1>Tenant Portal</h1>}
           className="splash-card"
           style={{ borderRadius: "10px" }}
-          cover={<img alt="example" src={splashAvatar} />}
+          cover={<img alt="Wooden house with lit windows at dusk" src={splashAvatar} />}
         >
           {error && (
             <Alert
