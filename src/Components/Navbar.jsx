@@ -16,8 +16,9 @@ const Navbar = () => {
     <Sider
       collapsible
       collapsed={collapsed}
-      //Toggle sidebar expansion
-      onCollapse={() => setCollapsed(!collapsed)}
+      //Closed at first on a phone, the arrow opens and closes it
+      breakpoint="md"
+      onCollapse={setCollapsed}
       style={{
         overflow: "auto",
         height: "100vh",

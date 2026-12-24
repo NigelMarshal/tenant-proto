@@ -20,19 +20,16 @@ const Receipts = () => {
       title: "Date",
       dataIndex: "date",
       key: "date",
-      responsive: ["sm", "md"],
     },
     {
       title: "Notes",
       dataIndex: "notes",
       key: "notes",
-      responsive: ["sm", "md"],
     },
     {
       title: "Type",
       key: "tags",
       dataIndex: "tags",
-      responsive: ["sm", "md"],
       filters: [
         {
           text: "Rent",
@@ -97,7 +94,13 @@ const Receipts = () => {
   ];
 
   return (
-    <Table columns={columns} dataSource={data} style={{ padding: "1rem" }} />
+    <Table
+      columns={columns}
+      dataSource={data}
+      //On a phone the table scrolls sideways
+      scroll={{ x: 560 }}
+      style={{ padding: "1rem" }}
+    />
   );
 };
 
