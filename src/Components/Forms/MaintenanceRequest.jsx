@@ -12,21 +12,8 @@ const formItemLayout = {
   },
 };
 
-//Mock upload action
-const uploadProps = {
-  name: "file",
-  action: "https://www.mocky.io/v2/5cc8019d300000980a055e76",
-  headers: {
-    authorization: "authorization-text",
-  },
-  onChange(info) {
-    if (info.file.status === "done") {
-      message.success(`${info.file.name} file uploaded successfully`);
-    } else if (info.file.status === "error") {
-      message.error(`${info.file.name} file upload failed.`);
-    }
-  },
-};
+//Keeps a picked picture in the browser, antd would upload it at once
+const keepInBrowser = () => false;
 
 //Display file name on upload
 const normFile = (e) => {
@@ -81,15 +68,15 @@ const MaintenanceRequest = () => {
           getValueFromEvent={normFile}
           noStyle
         >
-          <Upload.Dragger name="files" {...uploadProps}>
+          <Upload.Dragger name="files" beforeUpload={keepInBrowser}>
             <p className="ant-upload-drag-icon">
               <FileImageOutlined />
             </p>
             <p className="ant-upload-text">
-              Click or drag file to this area to upload
+              Click or drag file to this area to add it
             </p>
             <p className="ant-upload-hint">
-              Support for a single or bulk upload.
+              Demo: your pictures stay on your device.
             </p>
           </Upload.Dragger>
         </Form.Item>
