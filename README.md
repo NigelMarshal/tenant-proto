@@ -32,7 +32,7 @@ Built with React and Ant Design, tenants can navigate through the UI to see info
 
 ## How to get this up and running on my machine?
 
-You need Node 20.19+, 22.13+ or 24+.
+You need Node 22.22.2+, 24.15+ or 26+.
 
 Just clone this repo: `git clone https://github.com/NigelMarshal/tenant-proto.git`
 
