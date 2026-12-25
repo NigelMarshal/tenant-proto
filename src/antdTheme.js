@@ -25,6 +25,8 @@ export const antdTheme = {
   components: {
     Alert: { defaultPadding: "8px 15px" },
     Avatar: { colorTextPlaceholder: "#CCCCCC" },
+    Card: { fontWeightStrong: 500 },
+    DatePicker: { paddingXXS: 2 },
     Layout: {
       headerBg: "#001529",
       siderBg: "#001529",
