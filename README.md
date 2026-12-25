@@ -42,7 +42,7 @@ run `npm install` to install the necessary packages
 
 and then run `npm start` to boot up local server. Open http://localhost:3000, which will load the splash screen. No settings are needed for the demo. If port 3000 is busy, `npm start` stops with an error, because the Auth0 login only comes back to that port.
 
-`npm run build` puts the finished site in the `build` folder, `npm run preview` serves that folder on http://localhost:4173, `npm run lint` checks the code and `npm test` runs the tests.
+`npm run build` puts the finished site in the `build` folder and `npm run preview` serves that folder on http://localhost:4173.
 
 ### Optional: login and live news
 
