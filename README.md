@@ -8,7 +8,7 @@ All data is sample data: the receipts, documents, property details and payment d
 
 ## Technologies used:
 
-- ReactJS 18, built with Vite 8
+- ReactJS 19, built with Vite 8
 - Ant Design 6 (Makes it easier to scale enterprise level apps)
 - React Router 7
 - Auth0 for Login authentication (auth0-react 2)
