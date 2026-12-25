@@ -1,3 +1,4 @@
+import "antd/dist/reset.css";
 import "./assets/css/App.less";
 import { Routes, Route } from "react-router";
 import { Alert, Layout, Spin } from "antd";
@@ -29,7 +30,7 @@ function App() {
               <Alert
                 banner
                 type="info"
-                message="Demo, sample data. Nothing you fill in is kept or sent."
+                title="Demo, sample data. Nothing you fill in is kept or sent."
               />
             )}
             <Routes>

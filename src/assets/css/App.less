@@ -1,11 +1,18 @@
-@import "antd/dist/antd.less";
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-// antd 4.24 breaks words in narrow titles ("AT-P"); keep them whole
+body {
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  font-variant: tabular-nums;
+  line-height: 1.5715;
+}
+// antd breaks words in narrow titles ("AT-P"); keep them whole
 .ant-typography {
   word-break: normal;
   overflow-wrap: break-word;
@@ -29,7 +36,7 @@
   flex-shrink: 0;
 }
 .header .ant-avatar:not(.ant-avatar-image) {
-  background: @primary-color;
+  background: var(--ant-color-primary);
 }
 .ant-card-meta-title {
   white-space: normal;

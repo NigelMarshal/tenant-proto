@@ -4,7 +4,7 @@ import { Card, Typography } from "antd";
 const MaintenanceStatus = () => {
   return (
     <div className="site-card-border-less-wrapper">
-      <Card title="Maintenance Status" bordered={true}>
+      <Card title="Maintenance Status">
         <Card.Meta
           avatar={<ToolOutlined style={{ fontSize: "23px" }} />}
           title="Maintenance Requests"
