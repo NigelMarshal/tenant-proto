@@ -45,6 +45,11 @@ body {
 .ant-list .ant-list-item .ant-list-item-meta .ant-list-item-meta-title {
   color: var(--ant-color-text-heading);
 }
+// antd adds space at the sides of option lists; keep them in line with the field
+.ant-select-dropdown,
+.ant-table-filter-dropdown .ant-dropdown-menu {
+  padding: 4px 0;
+}
 
 @media (max-width: 767px) {
   .header {
