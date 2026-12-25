@@ -19,6 +19,8 @@ export const antdTheme = {
     lineHeightLG: 1.5715,
     lineHeightHeading1: 1.23,
     lineHeightHeading3: 1.35,
+    // Boxes around the page arrows and a hollow radio button
+    wireframe: true,
   },
   components: {
     Alert: { defaultPadding: "8px 15px" },
@@ -28,6 +30,7 @@ export const antdTheme = {
       siderBg: "#001529",
       triggerBg: "#002140",
     },
+    List: { colorSplit: "#F0F0F0", lineHeightLG: 1.5 },
     Menu: {
       darkItemBg: "#001529",
       darkSubMenuItemBg: "#000C17",
@@ -38,5 +41,6 @@ export const antdTheme = {
     },
     Progress: { remainingColor: "#F5F5F5" },
     Table: { headerColor: "#157C5C" },
+    Upload: { colorFillAlter: "#FAFAFA" },
   },
 };
