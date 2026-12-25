@@ -52,7 +52,7 @@ const Receipts = () => {
               color = "volcano";
             }
             return (
-              <Tag color={color} key={tag}>
+              <Tag variant="outlined" color={color} key={tag}>
                 {tag.toUpperCase()}
               </Tag>
             );

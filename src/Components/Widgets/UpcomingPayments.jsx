@@ -21,7 +21,6 @@ const UpcomingPayments = () => {
     <div className="site-card-border-less-wrapper">
       <Card
         title="Upcoming Payments"
-        bordered={true}
         actions={[
           <Button
             key="AddToCalendar"

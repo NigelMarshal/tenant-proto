@@ -4,7 +4,7 @@ import { Card } from "antd";
 const PropertyStats = () => {
   return (
     <div className="site-card-border-less-wrapper">
-      <Card title="About your Home " bordered={true}>
+      <Card title="About your Home ">
         <Card.Meta
           avatar={<HomeTwoTone style={{ fontSize: "23px" }} />}
           title="Property Stats"
@@ -12,9 +12,9 @@ const PropertyStats = () => {
         <div className="property-stats">
           <p>Property Type: Studio</p>
           <p>Property Size: 839 sqft / 78 sqm </p>
-          <p>Location: JLT, Cluster Z</p>
-          <p>Ejari Number: 010893923EJ</p>
-          <p>Makani Number: 1023916742</p>
+          <p>Location: Sample Street 1</p>
+          <p>Ejari Number: 000000000EJ</p>
+          <p>Makani Number: 0000000000</p>
           <p>Cost: 90,000 AED (Cheque)</p>
         </div>
       </Card>

@@ -36,7 +36,7 @@ const News = () => {
         <Alert
           type="error"
           showIcon
-          message="The news could not be loaded. Please try again later."
+          title="The news could not be loaded. Please try again later."
         />
       ) : (
         <List

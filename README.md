@@ -8,13 +8,13 @@ All data is sample data: the receipts, documents, property details and payment d
 
 ## Technologies used:
 
-- ReactJS 18, built with Vite 8
-- Ant Design 4 (Makes it easier to scale enterprise level apps)
-- React Router 7
+- ReactJS 19, built with Vite 8
+- Ant Design 6 (Makes it easier to scale enterprise level apps)
+- React Router 8
 - Auth0 for Login authentication (auth0-react 2)
 - Moment 2 for date calculations
-- Ant Design Icons 4
-- Less 4 for the Ant Design theme
+- Ant Design Icons 6
+- Less 4 for the app's own styles
 - tsParticles 4...for some fancy animations on the splash screen
 
 
@@ -32,7 +32,7 @@ Built with React and Ant Design, tenants can navigate through the UI to see info
 
 ## How to get this up and running on my machine?
 
-You need Node 20.19+, 22.13+ or 24+.
+You need Node 22.22.2+, 24.15+ or 26+.
 
 Just clone this repo: `git clone https://github.com/NigelMarshal/tenant-proto.git`
 

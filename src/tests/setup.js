@@ -1,13 +1,18 @@
 import { afterEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
 
-//antd asks for the screen size, which jsdom does not know
+//antd asks for the screen size and watches element sizes, which jsdom does not know
 window.matchMedia = (query) => ({
   matches: false,
   media: query,
-  addListener: () => {},
-  removeListener: () => {},
+  addEventListener: () => {},
+  removeEventListener: () => {},
 });
+window.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
 
 afterEach(() => {
   cleanup();

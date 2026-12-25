@@ -18,6 +18,21 @@ const formItemLayout = {
   },
 };
 
+//Moves the calendar sideways where it would leave a phone screen
+const calendarOverflow = { shiftX: true, adjustY: true };
+const calendarPlacements = {
+  bottomLeft: {
+    points: ["tl", "bl"],
+    offset: [0, 4],
+    overflow: calendarOverflow,
+  },
+  topLeft: {
+    points: ["bl", "tl"],
+    offset: [0, -4],
+    overflow: calendarOverflow,
+  },
+};
+
 const MovingOutRequest = () => {
   const [form] = Form.useForm();
   const showSent = () => {
@@ -73,6 +88,7 @@ const MovingOutRequest = () => {
         ]}
       >
         <DatePicker
+          builtinPlacements={calendarPlacements}
           disabledDate={(current) => {
             //Prevent selecting an earlier date
             let customDate = moment().format("YYYY-MM-DD");

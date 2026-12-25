@@ -1,11 +1,18 @@
-@import "antd/dist/antd.less";
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-// antd 4.24 breaks words in narrow titles ("AT-P"); keep them whole
+body {
+  color: rgba(0, 0, 0, 0.85);
+  font-size: 14px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  font-variant: tabular-nums;
+  line-height: 1.5715;
+}
+// antd breaks words in narrow titles ("AT-P"); keep them whole
 .ant-typography {
   word-break: normal;
   overflow-wrap: break-word;
@@ -29,10 +36,25 @@
   flex-shrink: 0;
 }
 .header .ant-avatar:not(.ant-avatar-image) {
-  background: @primary-color;
+  background: var(--ant-color-primary);
 }
-.ant-card-meta-title {
+.ant-card .ant-card-meta-title {
   white-space: normal;
+}
+.ant-alert-title,
+.ant-list .ant-list-item .ant-list-item-meta .ant-list-item-meta-title {
+  color: var(--ant-color-text-heading);
+}
+// antd adds space at the sides of option lists; keep them in line with the field
+.ant-select-dropdown,
+.ant-table-filter-dropdown .ant-dropdown-menu {
+  padding: 4px 0;
+}
+// Boxes stay at the first line when their text wraps
+.ant-radio-wrapper .ant-radio,
+.ant-checkbox-wrapper .ant-checkbox {
+  align-self: flex-start;
+  margin-top: 3px;
 }
 
 @media (max-width: 767px) {

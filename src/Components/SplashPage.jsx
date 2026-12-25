@@ -24,7 +24,7 @@ const SplashPage = () => {
             <Alert
               type="error"
               showIcon
-              message="The login did not work. Please try again."
+              title="The login did not work. Please try again."
               description={error.message}
               style={{ marginBottom: "1rem" }}
             />
