@@ -10,7 +10,7 @@ All data is sample data: the receipts, documents, property details and payment d
 
 - ReactJS 19, built with Vite 8
 - Ant Design 6 (Makes it easier to scale enterprise level apps)
-- React Router 7
+- React Router 8
 - Auth0 for Login authentication (auth0-react 2)
 - Moment 2 for date calculations
 - Ant Design Icons 6
